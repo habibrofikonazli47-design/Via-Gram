@@ -1,0 +1,29 @@
+name: Via-Launcher PR checks
+
+on:
+  pull_request:
+    branches: [android]
+    paths:
+      - 'packaging/android/**'
+      - 'tests/**'
+      - '.github/workflows/via-launcher-pr-check.yml'
+      - 'tools/android_build.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: via-launcher-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  branding-and-audit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Run Android packaging and Via-Launcher branding tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
