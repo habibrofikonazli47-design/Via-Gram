@@ -2,10 +2,10 @@ plugins { id 'com.android.application' version '8.11.1' }
 
 // The permanent release key, when the caller has it (CI reads it from the
 // ANDROID_KEYSTORE_BASE64 secret). Without it, builds keep the development key.
-def releaseKeyStore = System.getenv('VIA_ANDROID_KEYSTORE')
-def releaseKeyStorePassword = System.getenv('VIA_ANDROID_KEYSTORE_PASSWORD')
-def releaseKeyAlias = System.getenv('VIA_ANDROID_KEY_ALIAS')
-def releaseKeyPassword = System.getenv('VIA_ANDROID_KEY_PASSWORD')
+def releaseKeyStore = System.getenv('HORIZON_ANDROID_KEYSTORE')
+def releaseKeyStorePassword = System.getenv('HORIZON_ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = System.getenv('HORIZON_ANDROID_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('HORIZON_ANDROID_KEY_PASSWORD')
 def hasReleaseKey = releaseKeyStore && releaseKeyStorePassword && releaseKeyAlias && releaseKeyPassword
 
 android {
