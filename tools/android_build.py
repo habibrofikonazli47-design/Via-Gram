@@ -228,7 +228,13 @@ def main():
                        '-PdevVersionCode=' + str(args.dev_version_code)] if args.dev_build else [])
     run([gradle, '--no-daemon', '-p', ROOT / 'packaging/android', '-Pabi=' + args.abi, '-PminSdk=' + str(min_sdk), *dev_properties, 'assemble' + variant.title()], cwd=ROOT, env=environment)
     apk = output / ('horizon-android-public.apk' if args.public else 'horizon-android-release.apk' if args.release_candidate else 'horizon-android.apk')
-    shutil.copyfile(ROOT / f'.local/android/gradle-build/outputs/apk/{variant}/HorizonAndroid-{variant}.apk', apk)
+    built_apks = sorted((ROOT / f'.local/android/gradle-build/outputs/apk/{variant}').glob('*.apk'))
+    if len(built_apks) != 1:
+        raise FileNotFoundError(
+            f'Expected exactly one {variant} APK in Gradle output, found: '
+            + ', '.join(p.name for p in built_apks)
+        )
+    shutil.copyfile(built_apks[0], apk)
     # Invoke the signing JAR directly so Windows does not need a batch-file shell.
     signer = [args.java_home / 'bin' / ('java' + suffix), '-jar', tools / 'lib/apksigner.jar']
     run([*signer, 'verify', '--verbose', apk])
