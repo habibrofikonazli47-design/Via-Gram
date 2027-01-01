@@ -152,7 +152,7 @@ jobs:
           for source, dest in [('LICENSE', 'LICENSE.txt'), ('THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md')]:
               shutil.copyfile(source, out / dest)
           (out / 'BUILD.json').write_text(json.dumps({'commit': sha, 'abi': abi, 'profile': 'release',
-              'package': 'com.goydevv.horizon.dev', 'experimental': True,
+              'package': 'com.viagram.launcher', 'experimental': True,
               'run': f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'}, indent=2) + '\n')
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               summary.write(f'### Dev APK: {abi}\n\nCommit: `{sha}`. Optimized release profile; experimental build.\n\n'
@@ -177,7 +177,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Via-Launcher Android Dev ${GITHUB_RUN_NUMBER}" \
-            --notes "ARM64 Android APK. Experimental development build; Minecraft version 26.3. Install directly on Android. This dev package installs separately from the stable app." \
+            --notes "ARM64 Android APK. Experimental development build; Minecraft version 26.3. Install directly on Android. This Via-Launcher package uses the dedicated com.viagram.launcher application ID." \
             --prerelease
 
       - name: Remove signing key
