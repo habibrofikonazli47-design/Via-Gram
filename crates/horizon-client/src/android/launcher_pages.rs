@@ -1331,7 +1331,7 @@ impl Launcher {
         self.targets.push((eq_btn_rect, Action::OpenControlEditor));
 
         let brand_w = (eq_btn_rect[0] - 66.0).max(70.0);
-        ui.text(Face::SemiBold, 16.0, 54.0, 10.0, my3_text(), "Horizon");
+        ui.text(Face::SemiBold, 16.0, 54.0, 10.0, my3_text(), "Via-Launcher");
         let version_line = format!("Android {}", crate::backend::VERSION);
         let fitted_version = ui.fit_text(Face::Regular, 11.0, &version_line, brand_w);
         ui.text(
@@ -1676,7 +1676,7 @@ impl Launcher {
                     notice_y + 23.0,
                     text_w,
                     my3_text(),
-                    "Horizon Android will soon be archived and replaced by Diamond Launcher.",
+                    "Via-Launcher • Minecraft 26.3 • Native Android launcher.",
                 );
                 ui.rounded(disc_r[0], disc_r[1], disc_r[2], disc_r[3], 6.0, my3_accent());
                 ui.stroke_rounded(
@@ -1891,16 +1891,16 @@ impl Launcher {
                 ui.stroke_rounded(content_x, bento_y, left_w, bento_h, 10.0, 2.0, my3_border());
                 let ver_header = if let Some(ref info) = self.catalog.update_info {
                     format!(
-                        "CHANGELOG — MINECRAFT 26.3 • HORIZON ANDROID v{} (DOWNLOADED)",
+                        "CHANGELOG — MINECRAFT 26.3 • VIA-LAUNCHER v{} (DOWNLOADED)",
                         info.version
                     )
                 } else if installed {
                     format!(
-                        "CHANGELOG — MINECRAFT 26.3 • HORIZON ANDROID v{} (DOWNLOADED)",
+                        "CHANGELOG — MINECRAFT 26.3 • VIA-LAUNCHER v{} (DOWNLOADED)",
                         crate::updater::CURRENT_VERSION
                     )
                 } else {
-                    "RELEASE HIGHLIGHTS — MINECRAFT 26.3 • HORIZON ANDROID".to_owned()
+                    "RELEASE HIGHLIGHTS — MINECRAFT 26.3 • VIA-LAUNCHER".to_owned()
                 };
                 let fit_vh = ui.fit_text(Face::SemiBold, 10.8, &ver_header, left_w - 28.0);
                 ui.text(
@@ -1984,14 +1984,14 @@ impl Launcher {
                     let rt_hdr = ui.fit_text(
                         Face::SemiBold,
                         12.5,
-                        "Horizon Mod Engine",
+                        "Via-Launcher Mod Engine",
                         right_w - 54.0,
                     );
                     ui.text(Face::SemiBold, 12.5, rx + 48.0, bento_y + 10.0, my3_text(), &rt_hdr);
                     let rt_sub = ui.fit_text(
                         Face::Regular,
                         10.5,
-                        "Official Horizon Mods • In-Process Engine",
+                        "Via-Launcher Mods • In-Process Engine",
                         right_w - 54.0,
                     );
                     ui.text(Face::Regular, 10.5, rx + 48.0, bento_y + 25.0, my3_accent(), &rt_sub);
@@ -2731,7 +2731,7 @@ impl Launcher {
                 x + 22.0,
                 y + 24.0,
                 my3_text(),
-                "Exit Horizon Android?",
+                "Exit Via-Launcher?",
             );
             let bw = (width - 52.0) * 0.5;
             button(
