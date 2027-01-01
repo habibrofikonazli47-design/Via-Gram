@@ -939,7 +939,7 @@ private fun HorizonSettingsOverview(
         SettingsEntry(
             category = "Controls",
             title = "Touch Controls & HUD Studio",
-            subtitle = "Edit MCPE / GoyControl layouts, snap-grid, and Event Slots #1–#4",
+            subtitle = "Edit touch layouts, snap-grid, and Event Slots #1–#4",
             actionLabel = "Control Editor",
             accent = true,
             onClick = onOpenControlEditor,
@@ -1026,7 +1026,6 @@ private fun HorizonSettingsOverview(
                 onClick = entry.onClick,
             )
         }
-        HorizonArchiveMigrationNoticeCard(onJoinDiscord = onJoinDiscord)
     }
 }
 
