@@ -734,7 +734,6 @@ private fun HorizonPlayDashboard(
         }
 
         // 2. Mandatory Archive & Migration Notice Banner with working Join Discord CTA
-        HorizonArchiveMigrationNoticeCard(onJoinDiscord = onJoinDiscord)
 
         // 3. 2-Column Obsidian Bento Grid (Left: What's New + Discord/GitHub; Right: Mod Loader & Compiler)
         Row(
@@ -765,12 +764,12 @@ private fun HorizonPlayDashboard(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "• Native horizon-port-pack compiler (.jar -> .hmod) & Modrinth auto-port",
+                            text = "• Native Via compiler (.jar -> .hmod) & Modrinth auto-port",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "• Crisp Minecraft pixel typography, obsidian & emerald UI & GoyControl snap-grid",
+                            text = "• Refined pixel typography, midnight navy & electric-blue interface",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
@@ -813,7 +812,7 @@ private fun HorizonPlayDashboard(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "horizon-port-pack • API 415 • .hmod",
+                            text = "Via Native Compiler • API 415 • .hmod",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary,
                         )
@@ -1106,7 +1105,7 @@ private fun HorizonCatalogPanel(
             )
             else -> listOf(
                 CatalogEntry("Active Profile Bundle", "$activeModsCount enabled mods & packs ready to launch", "Installed", true, true),
-                CatalogEntry("horizon-port-pack Cache", "Compiled .hmod artifacts for Minecraft 26.3", "26.3 Ready", true, true),
+                CatalogEntry("Via Compiler Cache", "Compiled .hmod artifacts for Minecraft 26.3", "26.3 Ready", true, true),
                 CatalogEntry("Bundled Android Mods", "Zoom, Minimap, Recipes & SmartF3 statically linked", "Installed", true, false),
             )
         }
@@ -1291,7 +1290,7 @@ private fun HorizonCompilerWorkbench(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "horizon-port-pack & Native Compiler",
+                text = "Via-Launcher Native Compiler",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
