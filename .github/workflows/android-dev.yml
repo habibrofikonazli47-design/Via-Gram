@@ -25,7 +25,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: android-dev-${{ github.ref }}
   cancel-in-progress: true
@@ -165,6 +165,21 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 14
+      - name: Publish direct-install APK release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="via-launcher-dev-${GITHUB_RUN_NUMBER}-${GITHUB_SHA:0:12}"
+          apk=(dist/*.apk)
+          test "${#apk[@]}" -eq 1
+          gh release create "$tag" "${apk[0]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Via-Launcher Android Dev ${GITHUB_RUN_NUMBER}" \
+            --notes "ARM64 Android APK. Experimental development build; Minecraft version 26.3. Install directly on Android. This dev package installs separately from the stable app." \
+            --prerelease
+
       - name: Remove signing key
         if: always()
         run: rm -f .local/android/ci.keystore .local/android/debug.keystore
