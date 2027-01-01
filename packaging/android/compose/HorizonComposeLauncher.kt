@@ -81,23 +81,23 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private const val HORIZON_DISCORD_URL = "https://discord.gg/CjyWBu2mC7"
-private const val HORIZON_GITHUB_URL = "https://github.com/GoyDevv/Horizon-Android"
+private const val VIA_LAUNCHER_DISCORD_URL = "https://discord.gg/CjyWBu2mC7"
+private const val VIA_LAUNCHER_GITHUB_URL = "https://github.com/habibrofikonazli47-design/Via-Gram"
 
 private val PixelCardShape = RoundedCornerShape(8.dp)
 private val PixelButtonShape = RoundedCornerShape(6.dp)
 private val PixelChipShape = RoundedCornerShape(6.dp)
 private val PixelBorderWidth = 2.dp
 
-private val ObsidianBg = Color(0xFF0A0E14)
-private val ObsidianSurface = Color(0xFF131A24)
-private val ObsidianSurfaceElevated = Color(0xFF1B2533)
-private val ObsidianBorder = Color(0xFF2D3E52)
-private val EmeraldPrimary = Color(0xFF34D399)
-private val EmeraldContainer = Color(0xFF0E3A2B)
-private val EmeraldOnPrimary = Color(0xFF052418)
+private val ObsidianBg = Color(0xFF070B16)
+private val ObsidianSurface = Color(0xFF101A2B)
+private val ObsidianSurfaceElevated = Color(0xFF172840)
+private val ObsidianBorder = Color(0xFF294A70)
+private val EmeraldPrimary = Color(0xFF60A5FA)
+private val EmeraldContainer = Color(0xFF123A5A)
+private val EmeraldOnPrimary = Color(0xFF041C32)
 private val DiamondAccent = Color(0xFF38BDF8)
-private val DiamondContainer = Color(0xFF0E2C3E)
+private val DiamondContainer = Color(0xFF172F59)
 private val ObsidianText = Color(0xFFF4F7FB)
 private val ObsidianMuted = Color(0xFFA9BACB)
 
@@ -114,7 +114,7 @@ private val FpsPresets = listOf(
 )
 
 /**
- * Crisp Minecraft-native pixel font loader for Horizon Android.
+ * Crisp Minecraft-native pixel font loader for Via-Launcher.
  * Prioritizes bundled Monocraft / Minecraft TTF assets before falling back
  * to PixelifySans and system monospace.
  */
@@ -272,7 +272,7 @@ enum class HorizonDestination(val label: String) {
 }
 
 enum class HorizonCompilerMode(val label: String) {
-    JarMod("Java .jar -> Horizon"),
+    JarMod("Java .jar -> Via-Launcher"),
     Modpack("Modpack (.mrpack)"),
     DataPackUpgrade("26.3 Data Pack"),
     NativeSoBuild("Native .so Build"),
@@ -371,14 +371,14 @@ fun HorizonArchiveMigrationNoticeCard(
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Text(
-                    text = "ARCHIVING SOON • MOVING TO DIAMOND LAUNCHER",
+                    text = "VIA-LAUNCHER • NATIVE RUST EDITION",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Horizon Android will soon be archived and replaced by Diamond Launcher.",
+                    text = "Via-Launcher • Minecraft 26.3 • Native Rust engine.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     maxLines = 2,
@@ -477,7 +477,7 @@ fun HorizonComposeLauncherApp(
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
-                                text = "HORIZON",
+                                text = "VIA-LAUNCHER",
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -551,8 +551,8 @@ fun HorizonComposeLauncherApp(
                             onOpenControlEditor = onOpenControlEditor,
                             onOpenCompiler = { currentPage = HorizonDestination.Compiler },
                             onOpenMods = { currentPage = HorizonDestination.Mods },
-                            onJoinDiscord = { openLink(HORIZON_DISCORD_URL) },
-                            onOpenGitHub = { openLink(HORIZON_GITHUB_URL) },
+                            onJoinDiscord = { openLink(VIA_LAUNCHER_DISCORD_URL) },
+                            onOpenGitHub = { openLink(VIA_LAUNCHER_GITHUB_URL) },
                         )
                         HorizonDestination.Compiler -> HorizonCompilerWorkbench(
                             mode = compilerMode,
@@ -570,7 +570,7 @@ fun HorizonComposeLauncherApp(
                             onCycleFps = cycleFps,
                             onSelectProfile = cycleProfile,
                             onOpenControlEditor = onOpenControlEditor,
-                            onJoinDiscord = { openLink(HORIZON_DISCORD_URL) },
+                            onJoinDiscord = { openLink(VIA_LAUNCHER_DISCORD_URL) },
                         )
                         else -> HorizonCatalogPanel(
                             destination = page,
@@ -755,7 +755,7 @@ private fun HorizonPlayDashboard(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            text = "CHANGELOG — MINECRAFT 26.3 • HORIZON ANDROID v1.0.2",
+                            text = "VIA-LAUNCHER • MINECRAFT 26.3",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -823,7 +823,7 @@ private fun HorizonPlayDashboard(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "• 60 Built-in Horizon Mods & Shaders Ready",
+                            text = "• 60 built-in mods & shaders ready",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -1084,7 +1084,7 @@ private fun HorizonCatalogPanel(
     val catalogItems = remember(destination) {
         when (destination) {
             HorizonDestination.Mods -> listOf(
-                CatalogEntry("Sodium-Horizon Vulkan", "Chunk mesh & Vulkan instancing boost", "26.3 Ready", true, true),
+                CatalogEntry("Sodium Vulkan", "Chunk mesh & Vulkan instancing boost", "26.3 Ready", true, true),
                 CatalogEntry("Zoom & Spyglass Plus", "Smooth optical zoom with touch-gesture support", "Installed", true, true),
                 CatalogEntry("Minimap & Waypoints", "Obsidian HUD minimap with death markers", "Installed", true, false),
                 CatalogEntry("SmartF3 Overlay", "Compact mobile FPS, biome & chunk telemetry", "26.3 Ready", false, true),
@@ -1095,7 +1095,7 @@ private fun HorizonCatalogPanel(
                 CatalogEntry("Monocraft Pixel HUD", "Authentic Minecraft bitmap typography pack", "26.3 Ready", true, true),
             )
             HorizonDestination.Shaders -> listOf(
-                CatalogEntry("Horizon PBR Lite", "Mobile Vulkan water reflections & soft clouds", "26.3 Ready", true, true),
+                CatalogEntry("Via PBR Lite", "Mobile Vulkan water reflections & soft clouds", "26.3 Ready", true, true),
                 CatalogEntry("Complementary Mobile", "Balanced lighting & atmospheric fog", "Recommended", false, true),
                 CatalogEntry("Fast Vanilla+ Shadows", "120Hz-friendly dynamic sun shadows", "Installed", true, false),
             )
@@ -1148,12 +1148,12 @@ private fun HorizonCatalogPanel(
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                     Text(
-                        text = "${destination.label} — Horizon Android v1.0.2",
+                        text = "${destination.label} — Via-Launcher",
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "Active profile mods: $activeModsCount enabled • Monocraft Obsidian UI",
+                        text = "Active profile mods: $activeModsCount enabled • Via-Launcher Neon UI",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
