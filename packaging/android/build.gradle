@@ -25,6 +25,10 @@ android {
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
+            // Include legacy JAR signing for OEM installer compatibility.
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
         }
         if (hasReleaseKey) {
             releaseKey {
@@ -32,6 +36,9 @@ android {
                 storePassword releaseKeyStorePassword
                 keyAlias releaseKeyAlias
                 keyPassword releaseKeyPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
             }
         }
     }
